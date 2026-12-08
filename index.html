@@ -120,6 +120,22 @@ section.view.on{display:block;animation:rise .35s ease both}
     </div>
   </div>
 
+  <style>
+  .gapband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:18px;overflow:hidden;margin-top:clamp(36px,5vw,56px)}
+  .gapband>div{background:var(--card);padding:26px 28px}
+  .gapband .big{font:600 clamp(48px,7vw,76px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}
+  .gapband .big.t{color:var(--gold)}
+  .gapband p{margin:10px 0 0;color:var(--sub);font-size:15px}
+  .gapband .say{display:flex;flex-direction:column;justify-content:center;background:var(--tint)}
+  .gapband .say b{font:600 24px/1.25 'Inter Tight',Inter,sans-serif;color:var(--ink)}
+  @media(max-width:760px){.gapband{grid-template-columns:1fr 1fr}.gapband .say{grid-column:1/-1}}
+  </style>
+  <div class="gapband">
+    <div><div class="big">1</div><p>hour a week your clients spend with you</p></div>
+    <div><div class="big t">167</div><p>hours a week they're on their own</p></div>
+    <div class="say"><b>This app is your corner for those 167 hours, and it keeps pointing them back to you.</b></div>
+  </div>
+
   <div class="sec">
     <h2>What it does for your business</h2>
     <div class="why">
@@ -141,13 +157,13 @@ section.view.on{display:block;animation:rise .35s ease both}
   </div>
 
   <div class="sec">
-    <h2>Live with your clients within 30 days</h2>
+    <h2>From prototype to ready for everyone</h2>
     <p class="sub" style="margin:0">The prototype is already built, so we start from there.</p>
     <div class="weeks">
       <div class="wk"><b>Day 1</b><h3>Kickoff</h3><p>A call, or your notes by email: tell me what you want.</p></div>
       <div class="wk"><b>Within 24 hours</b><h3>Your production version</h3><p>Working on your computer and phone, in Chrome, for you to try yourself.</p></div>
-      <div class="wk"><b>About week 2</b><h3>Ready for your clients</h3><p>Revised with your feedback, ready to share.</p></div>
-      <div class="wk pay"><b>By day 30</b><h3>Live with your clients</h3><p>In real use, with help getting members started.</p></div>
+      <div class="wk"><b>Milestone 2</b><h3>Ready to test with clients</h3><p>Revised with your feedback. You try it with a few clients, and they can send feedback too.</p></div>
+      <div class="wk pay"><b>Milestone 3</b><h3>Ready for everyone</h3><p>Ready for all your clients, and to share on social media and your website.</p></div>
     </div>
   </div>
 
@@ -155,7 +171,7 @@ section.view.on{display:block;animation:rise .35s ease both}
     <h2>What it costs</h2>
     <div class="facts" style="margin-top:16px">
       <div><b class="num">$2,500</b><span>One-time package, in USD</span></div>
-      <div><b>3 payments</b><span>$1,000 to start · $750 ready for clients · $750 once live</span></div>
+      <div><b>3 payments</b><span>$1,000 to start · $750 ready to test · $750 ready for everyone</span></div>
       <div><b>30 days</b><span>From kickoff to live with your clients</span></div>
     </div>
     <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn gold" href="#pricing">See pricing and options</a><a class="btn line" href="#status">See your month</a></p>
@@ -211,27 +227,17 @@ section.view.on{display:block;animation:rise .35s ease both}
   <p class="lbl">Plan and pricing</p>
   <h1 class="h1">One build, then optional care</h1>
   <p class="lead">All prices are in US dollars. Nothing is charged until you've seen the agreement and said yes.</p>
-  <div class="plans">
+  <div class="plans" style="grid-template-columns:1fr">
     <div class="card plan main">
       <h3>Build package</h3><p class="sub" style="margin:4px 0 0;font-size:15px">The Training Room app, built on The Fighter's Formula</p>
-      <div class="price num">$2,500 <small>one time</small></div>
+      <div class="price num">$2,500 <small>one time, in USD</small></div>
       <div class="split" aria-hidden="true"><i style="flex:40"></i><i style="flex:30"></i><i style="flex:30"></i></div>
-      <div class="splitk"><span><b class="num">$1,000</b> to start</span><span><b class="num">$750</b> ready for clients</span><span><b class="num">$750</b> once live</span></div>
+      <div class="splitk"><span><b class="num">$1,000</b> to start</span><span><b class="num">$750</b> ready to test with a few clients</span><span><b class="num">$750</b> ready for everyone</span></div>
       <ul><li>A custom app built on your method, in your brand</li><li>A production version within 24 hours of the $1,000</li><li>Revisions by email or the in-app feedback button</li><li>Calls for the specifics, plus business thinking</li><li>I'll show you how I build with AI</li><li>Launch help and 30 days of fixes</li></ul>
-      <a class="btn gold" href="#pay" style="margin-top:auto">Go to payments</a>
-    </div>
-    <div class="card plan">
-      <h3>Care plan</h3><p class="sub" style="margin:4px 0 0;font-size:15px">Optional, after the 30 free days</p>
-      <div class="price num">$250 <small>a month</small></div>
-      <ul><li>Hosting, updates and security fixes</li><li>Small content changes: new questions, exercises, copy</li><li>Member support within 2 business days</li><li>A monthly 45-minute strategy call: what members use, where they drop off, what to build next</li><li>Cancel any time with 30 days' notice</li><li>Or skip it: I'll set it up for you to run yourself</li></ul>
-      <label class="tgl"><input type="checkbox" id="careToggle"> Add the care plan after launch</label>
-    </div>
-    <div class="card plan">
-      <h3>App Store app</h3><p class="sub" style="margin:4px 0 0;font-size:15px">A next step, if members love it</p>
-      <div class="price" style="font-size:30px;margin-top:22px">Quoted later</div>
-      <ul><li>After about 60 days of real use, we look at the data together</li><li>A native iPhone app scoped from what members actually use</li><li>No commitment now</li></ul>
+      <a class="btn gold" href="#pay" style="margin-top:20px;align-self:flex-start">Go to payments</a>
     </div>
   </div>
+  <p class="sub" style="font-size:15px;margin-top:14px">After launch, it's yours. If you'd rather not run it yourself, an optional care plan keeps it running for $250 a month.</p>
   <div class="card roi">
     <div><h2 style="font-size:28px">About a fifth of one membership</h2><p class="sub" style="margin:8px 0 0">If the app helps keep one member for another year, or brings in one new one, it has paid for itself almost five times.</p></div>
     <div>
@@ -278,7 +284,7 @@ section.view.on{display:block;animation:rise .35s ease both}
         <ul>
           <li><b>Scope:</b> the build package and features listed under "What's included"; items marked "not in this version" are quoted separately.</li>
           <li><b>Timeline:</b> a production version within 24 hours of the kickoff payment and your input (call or email), and live with your clients within 30 days. Built and tested in Google Chrome.</li>
-          <li><b>Payments:</b> $1,000 to start, $750 when it's ready to share with your clients, $750 once you're using it live with them, in USD.</li>
+          <li><b>Payments:</b> by milestone, not by date: $1,000 to start, $750 when it's ready to test with a few clients, $750 when it's ready for all your clients and to share publicly, in USD.</li>
           <li><b>Revisions:</b> any time during the build, by email or the in-app feedback button. New features beyond scope are discussed and quoted first.</li>
           <li><b>Ownership:</b> your method, content and brand stay yours. The app is built for you.</li>
           <li><b>Not included:</b> your own domain and hosting (paid directly, usually small) and AI running costs (passed through at cost, estimated at kickoff).</li>
@@ -311,12 +317,12 @@ section.view.on{display:block;animation:rise .35s ease both}
 <section class="view" id="v-book">
   <p class="lbl">Book a call</p>
   <h1 class="h1">Pick a time that works</h1>
-  <p class="lead">Calls are on Google Meet, weekdays between 12 and 5 PM Pacific. They're never only about the tech: bring anything about your members, your offers or the business.</p>
+  <p class="lead">Calls are on Google Meet, 12 to 5 PM Pacific, on Dec 9 to 11 and Dec 21 to 23. They're never only about the tech: bring anything about your members, your offers or the business.</p>
   <div class="bk">
     <div><div class="types" id="typeList"></div></div>
     <div class="card" style="padding:22px" id="picker"></div>
   </div>
-  <div class="sec"><h2 style="font-size:28px">Your upcoming calls</h2><div class="card" style="padding:6px 22px;margin-top:14px" id="upcoming"></div></div>
+  <div class="sec"><h2 style="font-size:28px">Your requested calls</h2><div class="card" style="padding:6px 22px;margin-top:14px" id="upcoming"></div></div>
 </section>
 
 <style>
@@ -389,10 +395,11 @@ const APPF=[
  ["Your brand throughout","Your name, colours, photos and voice. Installs to the home screen from a link."]];
 const WORK=APPF.map(x=>x[0]+": "+x[1]);
 const NOT=["Your own domain and hosting (paid directly, usually small)","A native App Store or Google Play app","A coach dashboard showing members' progress","Syncing one member's data across devices","Payments or sign-ups inside the app","Video or course hosting"];
-const MS=[{id:"m1",name:"Kickoff",when:"To start",amt:1000,stage:0},{id:"m2",name:"Ready for your clients",when:"About week 2",amt:750,stage:1},{id:"m3",name:"Live with your clients",when:"By day 30",amt:750,stage:2}];
+const MS=[{id:"m1",name:"Kickoff",when:"To start",amt:1000,stage:0},{id:"m2",name:"Ready to test with clients",when:"When it's ready to try with a few clients",amt:750,stage:1},{id:"m3",name:"Ready for everyone",when:"When it's ready for all your clients and to share publicly",amt:750,stage:2}];
 const TYPES=[{id:"kick",name:"Kickoff call",min:60,d:"Tell me what you need. Your production version follows within 24 hours."},{id:"build",name:"Weekly check-in",min:30,d:"The specifics: what's working, what to change, what's next."},{id:"strat",name:"Strategy session",min:45,d:"Members, offers, the funnel: the business around the app."},{id:"quick",name:"Quick question",min:15,d:"Anything you want to talk through."}];
 /* booking hours: 12 to 5 PM Pacific; a call must end by 5 PM */
 const HOURS={start:12,end:17};
+const AVAIL=["2026-12-09","2026-12-10","2026-12-11","2026-12-21","2026-12-22","2026-12-23"];
 const slotsFor=min=>{const out=[];for(let t=HOURS.start*60;t+min<=HOURS.end*60;t+=30)out.push([Math.floor(t/60),t%60]);return out};
 const FAQ=[
  ["Will my members actually use it?","It's built to be used in the moment: one big button, tap and talk. There's no account to create and no App Store. They open a link and add it to their home screen. We'll test it with one or two of your members before launch."],
@@ -417,7 +424,8 @@ const CONFIG={
  clientName:"",
  clientEmail:"",
  nitaiEmail:"",          /* your email: shown for questions and feedback */
- calendly:"",            /* your Calendly link, e.g. https://calendly.com/you/30min */
+ calendly:"",            /* optional later: your Calendly link */
+ formEndpoint:"",        /* where call requests go, e.g. a Formspree endpoint https://formspree.io/f/xxxx; blank = opens an email to nitaiEmail */
  stripe:{m1:"",m2:"",m3:"",care:""},  /* Stripe Payment Links: $1,000, $750, $750, $250/mo */
  startDate:"",           /* kickoff date once agreed, YYYY-MM-DD */
  progress:{paid:{m1:"",m2:"",m3:""},stage:0}  /* live mode: date each payment arrived; stage 0 building, 1 ready for clients, 2 live */
@@ -519,19 +527,24 @@ function renderPicker(){
  const p=$("picker"),t=TYPES.find(x=>x.id===V.type);
  if(LIVE_BOOK){const u=CONFIG.calendly+(CONFIG.calendly.includes("?")?"&":"?")+"name="+encodeURIComponent(S.client.name||"")+"&email="+encodeURIComponent(S.client.email||"");
   p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="margin:8px 0 16px">${e(t.d)}</p><p class="sub" style="font-size:14px">Pick a time on my calendar: weekdays, 12 to 5 PM Pacific. Your name and email are filled in, and you'll get a Google Meet invite by email.</p><a class="btn gold" style="width:100%" href="${e(u)}" target="_blank" rel="noopener">Book on my calendar ↗</a><p class="muted" style="font-size:13px;margin:10px 0 0">Mention which call it is (${e(t.name.toLowerCase())}) in the booking notes.</p>`;return}
- if(V.booked){const b=V.booked,d=new Date(b.t);p.innerHTML=`<p class="lbl">Booked</p><h2 style="font-size:28px">${e(b.name)}</h2>
+ if(V.booked){const b=V.booked,d=new Date(b.t);p.innerHTML=`<p class="lbl">Requested</p><h2 style="font-size:28px">${e(b.name)}</h2>
   <p style="font-size:18px;margin:10px 0 0">${e(d.toLocaleDateString("en-US",{timeZone:PT,weekday:"long",month:"long",day:"numeric"}))} · ${e(fmtPT(d))} PT</p>
   ${localTZ!==PT?`<p class="muted" style="margin:4px 0 0">${e(d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}))} · ${e(fmtLocal(d))} your time</p>`:""}
-  <p class="sub" style="font-size:14px;margin-top:12px">In the live portal, a Google Meet invite goes to both calendars. This is a sandbox booking.</p>
+  <p class="sub" style="font-size:14px;margin-top:12px">${b.sent?"Request sent. I'll confirm by email with a Google Meet invite.":"Sandbox request: in the live portal this goes straight to my inbox, and I'll reply with a Google Meet invite."}</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn line" data-act="copyBk">Copy details</button><button class="btn" style="color:var(--sub)" data-act="bkAgain">Book another</button></div><p class="ok" id="copied" style="font-size:14px;min-height:1em"></p>`;return}
- const days=bizDays(10);if(!V.day)V.day=days[0].toDateString();
+ const today=new Date();today.setHours(0,0,0,0);
+ const days=AVAIL.map(x=>new Date(x+"T12:00")).filter(d=>d>=today);
+ if(!days.length){p.innerHTML=`<h2 style="font-size:26px">New times coming soon</h2><p class="sub">Email me and we'll find a time.</p>`;return}
+ if(!V.day||!days.some(d=>d.toDateString()===V.day))V.day=days[0].toDateString();
  const sel=days.find(d=>d.toDateString()===V.day)||days[0];
  const slots=slotsFor(t.min).map(([h,mi])=>ptToDate(sel.getFullYear(),sel.getMonth(),sel.getDate(),h,mi));
- p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="font-size:14px;margin:4px 0 14px">Weekdays, 12 to 5 PM Pacific${localTZ!==PT?", with your time underneath":""}. Live booking through my calendar goes here once it's set up.</p>
+ p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="font-size:14px;margin:4px 0 14px">12 to 5 PM Pacific${localTZ!==PT?", with your time underneath":""}. Pick a time and I'll send you a Google Meet invite.</p>
   <div class="days" role="listbox" aria-label="Day">${days.map(d=>`<button class="day ${d.toDateString()===V.day?"on":""}" data-act="day" data-d="${e(d.toDateString())}"><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-US",{month:"short"})}</small></button>`).join("")}</div>
   <div class="slots">${slots.map(d=>`<button class="slot ${V.slot===d.getTime()?"on":""}" data-act="slot" data-t="${d.getTime()}" ${taken(d)?"disabled":""}>${e(fmtPT(d))}${localTZ!==PT?`<br><small style="font-weight:400;opacity:.75">${e(d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))}</small>`:""}</button>`).join("")}</div>
+  <label class="fl"><span>Your email, for the invite</span><input class="cd" data-k="email" type="email" autocomplete="email" value="${e(S.client.email||"")}"></label>
   <label class="fl"><span>Anything you'd like to cover? (optional)</span><textarea id="bkNote" rows="2">${e(V.note)}</textarea></label>
-  <button class="btn gold" style="width:100%;margin-top:12px" data-act="confirm" ${V.slot?"":"disabled"}>${V.slot?`Confirm ${e(fmtPT(new Date(V.slot)))} PT`:"Pick a time"}</button>`;
+  <div class="err" role="alert" id="bkErr"></div>
+  <button class="btn gold" style="width:100%;margin-top:6px" data-act="confirm" ${V.slot?"":"disabled"}>${V.slot?`Request ${e(fmtPT(new Date(V.slot)))} PT`:"Pick a time"}</button>`;
 }
 function renderUpcoming(){if(LIVE_BOOK){$("upcoming").innerHTML=`<p class="muted" style="padding:12px 0">Your booked calls arrive as calendar invites by email.</p>`;return}const list=S.bookings.filter(b=>b.t>Date.now()-36e5).sort((a,b)=>a.t-b.t);
  $("upcoming").innerHTML=list.length?list.map(b=>{const d=new Date(b.t);return `<div class="up"><span class="when">${e(d.toLocaleDateString("en-US",{timeZone:PT,weekday:"short",month:"short",day:"numeric"}))}, ${e(fmtPT(d))} PT</span><span style="flex:1"><b>${e(b.name)}</b> <span class="muted">· ${b.min} min · Google Meet</span>${b.note?`<br><span class="sub" style="font-size:14px">${e(b.note)}</span>`:""}</span><button class="btn" style="color:var(--bad);min-height:38px" data-act="cancel" data-t="${b.t}">Cancel</button></div>`}).join(""):`<p class="muted" style="padding:12px 0">No calls booked yet.</p>`}
@@ -550,7 +563,7 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 /* ---------- status ---------- */
 function renderStatus(){
  const st=startDay(),d0=wkday(st);
- const stages=[{n:"Kickoff",at:d0,d:"Agreement signed. A 60-minute call, or your notes by email.",you:"Tell me what you need, and pay $1,000.",ms:"m1"},{n:"Your production version",at:addD(d0,1),d:"Within 24 hours of kickoff, built around your input.",you:"Try it in Chrome. Send feedback any time, by email or the feedback box."},{n:"Ready for your clients",at:wkday(addD(d0,14)),d:"Revised with your feedback, ready to share.",you:"Pay $750, and share it with your first clients.",ms:"m2"},{n:"Live with your clients",at:wkday(addD(d0,30)),d:"In real use with your members.",you:"Pay $750. The 30 days of fixes start.",ms:"m3"},{n:"30 days of fixes",at:wkday(addD(d0,30)),end:addD(d0,60),d:"Anything that breaks or doesn't work as agreed is fixed, at no cost.",you:""},{n:"Your choice",at:wkday(addD(d0,60)),d:"The care plan at $250 a month, or I hand it over and show you how to run it.",you:"Tell me which you'd like."}];
+ const stages=[{n:"Kickoff",at:d0,d:"Agreement signed. A 60-minute call, or your notes by email.",you:"Tell me what you need, and pay $1,000.",ms:"m1"},{n:"Your production version",at:addD(d0,1),d:"Within 24 hours of kickoff, built around your input.",you:"Try it in Chrome. Send feedback any time, by email or the feedback box."},{n:"Ready to test with clients",at:wkday(addD(d0,14)),d:"Revised with your feedback, ready to try with a few clients.",you:"Pay $750, and test it with a few clients.",ms:"m2"},{n:"Ready for everyone",at:wkday(addD(d0,30)),d:"Ready for all your clients, and to share on social media.",you:"Pay $750. The 30 days of fixes start.",ms:"m3"},{n:"30 days of fixes",at:wkday(addD(d0,30)),end:addD(d0,60),d:"Anything that breaks or doesn't work as agreed is fixed, at no cost.",you:""},{n:"Your choice",at:wkday(addD(d0,60)),d:"The care plan at $250 a month, or I hand it over and show you how to run it.",you:"Tell me which you'd like."}];
  const si=$("startDate");if(si&&document.activeElement!==si){si.value=ymd(st);si.disabled=!!CONFIG.startDate}
  const hol=d0<=new Date(d0.getFullYear(),11,31)&&addD(d0,30)>=new Date(d0.getFullYear(),11,24);
  $("startNote").textContent=(CONFIG.startDate?"Set when we agreed the kickoff.":"Change it to see the dates move. We'll fix the real date together.");
@@ -567,7 +580,7 @@ function renderStatus(){
 }
 
 
-function renderAll(){renderDetails();$("careToggle").checked=S.care;$("agreeBox").checked=S.agreed;renderSched();renderCheckout();renderTypes();renderPicker();renderUpcoming();renderStatus()}
+function renderAll(){renderDetails();$("agreeBox").checked=S.agreed;renderSched();renderCheckout();renderTypes();renderPicker();renderUpcoming();renderStatus()}
 
 /* ---------- routing ---------- */
 const VIEWS=["overview","included","pricing","pay","book","status","faq"];
@@ -585,7 +598,15 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");i
  if(a==="type"){V.type=b.dataset.id;V.slot=null;V.booked=null;renderTypes();renderPicker()}
  if(a==="day"){V.day=b.dataset.d;V.slot=null;renderPicker()}
  if(a==="slot"){V.note=$("bkNote")?.value||"";V.slot=+b.dataset.t;renderPicker()}
- if(a==="confirm"){const t=TYPES.find(x=>x.id===V.type);const bk={t:V.slot,name:t.name,min:t.min,note:($("bkNote")?.value||"").trim()};S.bookings.push(bk);save();V.booked=bk;V.slot=null;V.note="";renderPicker();renderUpcoming()}
+ if(a==="confirm"){const t=TYPES.find(x=>x.id===V.type);const em=(S.client.email||"").trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("bkErr").textContent="Add your email so I can send the invite.";return}
+  const bk={t:V.slot,name:t.name,min:t.min,note:($("bkNote")?.value||"").trim(),email:em,who:S.client.name||""};
+  const d=new Date(bk.t),when=`${d.toLocaleDateString("en-US",{timeZone:PT,weekday:"long",month:"long",day:"numeric"})}, ${fmtPT(d)} PT`;
+  const body=`Call request: ${bk.name} (${bk.min} min)\nWhen: ${when}\nFrom: ${bk.who} <${em}>${bk.note?"\nTo cover: "+bk.note:""}`;
+  const done=sent=>{bk.sent=sent;S.bookings.push(bk);save();V.booked=bk;V.slot=null;V.note="";renderPicker();renderUpcoming()};
+  if(CONFIG.formEndpoint){b.disabled=true;fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Call request: "+bk.name,email:em,name:bk.who,message:body})}).then(r=>{if(!r.ok)throw 0;done(true)}).catch(()=>{b.disabled=false;$("bkErr").textContent="That didn't send. Please email me instead."});return}
+  if(CONFIG.nitaiEmail){location.href=`mailto:${CONFIG.nitaiEmail}?subject=${encodeURIComponent("Call request: "+bk.name)}&body=${encodeURIComponent(body)}`;done(true);return}
+  done(false)}
  if(a==="bkAgain"){V.booked=null;renderPicker()}
  if(a==="copyBk"){const b2=V.booked,d=new Date(b2.t);const txt=`${b2.name} (${b2.min} min) with Nitai Weinberg\n${d.toLocaleDateString("en-US",{timeZone:PT,weekday:"long",month:"long",day:"numeric",year:"numeric"})}, ${fmtPT(d)} PT\nGoogle Meet${b2.note?"\nTo cover: "+b2.note:""}`;
   navigator.clipboard?.writeText(txt).then(()=>{$("copied").textContent="Copied."}).catch(()=>{$("copied").textContent="Couldn't copy here. Select the details above instead."})}
@@ -593,11 +614,11 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");i
  if(a==="stage"){S.stage=+b.dataset.s;save();renderAll()}
 });
 document.addEventListener("input",ev=>{const t=ev.target;if(t.classList?.contains("cd")){S.client[t.dataset.k]=t.value;save();document.querySelectorAll(`.cd[data-k="${t.dataset.k}"]`).forEach(x=>{if(x!==t)x.value=t.value});renderCheckout()}});
-document.addEventListener("change",ev=>{const t=ev.target;if(t.id==="startDate"&&t.value&&!CONFIG.startDate){S.start=t.value;save();renderStatus()}if(t.classList?.contains("cd"))renderPicker()});
+document.addEventListener("change",ev=>{const t=ev.target;if(t.id==="startDate"&&t.value&&!CONFIG.startDate){S.start=t.value;save();renderStatus()}if(t.classList?.contains("cd")&&!t.closest("#picker"))renderPicker()});
 /* live-mode banner */
 if(LIVE_PAY&&LIVE_BOOK){$("sbx").style.display="none"}else if(LIVE_PAY||LIVE_BOOK){$("sbxText").textContent=(LIVE_PAY?"Payments are live through Stripe. ":"Payments here are tests: nothing is charged. ")+(LIVE_BOOK?"Booking is live.":"Bookings here are tests.");$("resetBtn").style.display="none"}
 if(CONFIG.nitaiEmail){$("contactLine").hidden=false;$("contactLine").innerHTML=`Questions? <a href="mailto:${e(CONFIG.nitaiEmail)}" style="color:var(--gold)">${e(CONFIG.nitaiEmail)}</a>`}
-$("careToggle").onchange=ev=>{S.care=ev.target.checked;save();renderSched()};
+
 $("agreeBox").onchange=ev=>{S.agreed=ev.target.checked;save();renderCheckout()};
 $("resetBtn").onclick=()=>{S=fresh();S.client={name:CONFIG.clientName,email:CONFIG.clientEmail};save();V={err:"",busy:false,type:"kick",day:null,slot:null,note:"",done:null};renderAll()};
 
