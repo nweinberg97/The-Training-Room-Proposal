@@ -303,7 +303,7 @@ section.view.on{display:block;animation:rise .35s ease both}
 <section class="view" id="v-book">
   <p class="lbl">Book a call</p>
   <h1 class="h1">Pick a time that works</h1>
-  <p class="lead">Calls are on Google Meet. They're never only about the tech: bring anything about your members, your offers or the business.</p>
+  <p class="lead">Calls are on Google Meet, weekdays between 12 and 5 PM Pacific. They're never only about the tech: bring anything about your members, your offers or the business.</p>
   <div class="bk">
     <div><div class="types" id="typeList"></div></div>
     <div class="card" style="padding:22px" id="picker"></div>
@@ -403,7 +403,9 @@ const WORK=APPF.map(x=>x[0]+": "+x[1]);
 const NOT=["Your own domain and hosting (paid directly, usually small)","A native App Store or Google Play app","A coach dashboard showing members' progress","Syncing one member's data across devices","Payments or sign-ups inside the app","Video or course hosting"];
 const MS=[{id:"m1",name:"Kickoff",when:"To start",amt:1000,stage:0},{id:"m2",name:"Ready for your clients",when:"About week 2",amt:750,stage:1},{id:"m3",name:"Live with your clients",when:"By day 30",amt:750,stage:2}];
 const TYPES=[{id:"kick",name:"Kickoff call",min:60,d:"Tell me what you need. Your production version follows within 24 hours."},{id:"build",name:"Weekly check-in",min:30,d:"The specifics: what's working, what to change, what's next."},{id:"strat",name:"Strategy session",min:45,d:"Members, offers, the funnel: the business around the app."},{id:"quick",name:"Quick question",min:15,d:"Anything you want to talk through."}];
-const SLOTS=[[9,0],[10,0],[11,0],[13,0],[14,0],[15,30]];
+/* booking hours: 12 to 5 PM Pacific; a call must end by 5 PM */
+const HOURS={start:12,end:17};
+const slotsFor=min=>{const out=[];for(let t=HOURS.start*60;t+min<=HOURS.end*60;t+=30)out.push([Math.floor(t/60),t%60]);return out};
 const FAQ=[
  ["Will my members actually use it?","It's built to be used in the moment: one big button, tap and talk. There's no account to create and no App Store. They open a link and add it to their home screen. We'll test it with one or two of your members before launch."],
  ["Does the AI pretend to be me?","No. It's labelled \"AI coach, not Clifford\" everywhere. It uses your method, never invents your stories or quotes, and points members back to you."],
@@ -527,7 +529,7 @@ function taken(d){return S.bookings.some(b=>Math.abs(b.t-d.getTime())<60000)}
 function renderPicker(){
  const p=$("picker"),t=TYPES.find(x=>x.id===V.type);
  if(LIVE_BOOK){const u=CONFIG.calendly+(CONFIG.calendly.includes("?")?"&":"?")+"name="+encodeURIComponent(S.client.name||"")+"&email="+encodeURIComponent(S.client.email||"");
-  p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="margin:8px 0 16px">${e(t.d)}</p><p class="sub" style="font-size:14px">Pick a time on my calendar. Your name and email are filled in, and you'll get a Google Meet invite by email.</p><a class="btn gold" style="width:100%" href="${e(u)}" target="_blank" rel="noopener">Book on my calendar ↗</a><p class="muted" style="font-size:13px;margin:10px 0 0">Mention which call it is (${e(t.name.toLowerCase())}) in the booking notes.</p>`;return}
+  p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="margin:8px 0 16px">${e(t.d)}</p><p class="sub" style="font-size:14px">Pick a time on my calendar: weekdays, 12 to 5 PM Pacific. Your name and email are filled in, and you'll get a Google Meet invite by email.</p><a class="btn gold" style="width:100%" href="${e(u)}" target="_blank" rel="noopener">Book on my calendar ↗</a><p class="muted" style="font-size:13px;margin:10px 0 0">Mention which call it is (${e(t.name.toLowerCase())}) in the booking notes.</p>`;return}
  if(V.booked){const b=V.booked,d=new Date(b.t);p.innerHTML=`<p class="lbl">Booked</p><h2 style="font-size:28px">${e(b.name)}</h2>
   <p style="font-size:18px;margin:10px 0 0">${e(d.toLocaleDateString("en-US",{timeZone:PT,weekday:"long",month:"long",day:"numeric"}))} · ${e(fmtPT(d))} PT</p>
   ${localTZ!==PT?`<p class="muted" style="margin:4px 0 0">${e(d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}))} · ${e(fmtLocal(d))} your time</p>`:""}
@@ -535,8 +537,8 @@ function renderPicker(){
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn line" data-act="copyBk">Copy details</button><button class="btn" style="color:var(--sub)" data-act="bkAgain">Book another</button></div><p class="ok" id="copied" style="font-size:14px;min-height:1em"></p>`;return}
  const days=bizDays(10);if(!V.day)V.day=days[0].toDateString();
  const sel=days.find(d=>d.toDateString()===V.day)||days[0];
- const slots=SLOTS.map(([h,mi])=>ptToDate(sel.getFullYear(),sel.getMonth(),sel.getDate(),h,mi));
- p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="font-size:14px;margin:4px 0 14px">Times are Pacific (PT)${localTZ!==PT?", with yours underneath":""}. Sample availability: live booking through my calendar goes here once it's set up.</p>
+ const slots=slotsFor(t.min).map(([h,mi])=>ptToDate(sel.getFullYear(),sel.getMonth(),sel.getDate(),h,mi));
+ p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="font-size:14px;margin:4px 0 14px">Weekdays, 12 to 5 PM Pacific${localTZ!==PT?", with your time underneath":""}. Live booking through my calendar goes here once it's set up.</p>
   <div class="days" role="listbox" aria-label="Day">${days.map(d=>`<button class="day ${d.toDateString()===V.day?"on":""}" data-act="day" data-d="${e(d.toDateString())}"><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-US",{month:"short"})}</small></button>`).join("")}</div>
   <div class="slots">${slots.map(d=>`<button class="slot ${V.slot===d.getTime()?"on":""}" data-act="slot" data-t="${d.getTime()}" ${taken(d)?"disabled":""}>${e(fmtPT(d))}${localTZ!==PT?`<br><small style="font-weight:400;opacity:.75">${e(d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))}</small>`:""}</button>`).join("")}</div>
   <label class="fl"><span>Anything you'd like to cover? (optional)</span><textarea id="bkNote" rows="2">${e(V.note)}</textarea></label>
