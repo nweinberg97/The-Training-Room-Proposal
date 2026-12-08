@@ -44,11 +44,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 @media(max-width:760px){.tabs{margin-left:0;width:100%}}
 @media(min-width:761px){.top .wrap{flex-wrap:nowrap}.brand{flex:none}}
 </style>
-<div class="sbx">Sandbox mode: payments and bookings here are tests. No card is charged and no calendar invite is sent.<button id="resetBtn">Reset sandbox</button></div>
+<div class="sbx" id="sbx"><span id="sbxText">Sandbox mode: payments and bookings here are tests. No card is charged and no calendar invite is sent.</span><button id="resetBtn">Reset sandbox</button></div>
 <header class="top"><div class="wrap">
   <div class="brand"><b>Built by <span style="color:var(--gold);font-size:inherit">Nitai</span></b><span>The Training Room app · Proposal for Clifford Starks</span></div>
   <nav class="tabs" id="tabs" aria-label="Sections">
-    <a href="#overview">Overview</a><a href="#included">The package</a><a href="#pricing">Pricing</a><a href="#pay">Payments</a><a href="#book">Book a call</a><a href="#status">Project status</a><a href="#support">Support</a><a href="#faq">FAQ</a>
+    <a href="#overview">Overview</a><a href="#included">The package</a><a href="#pricing">Pricing</a><a href="#pay">Payments</a><a href="#book">Book a call</a><a href="#status">Your month</a><a href="#support">Support</a><a href="#faq">FAQ</a>
   </nav>
 </div></header>
 
@@ -264,6 +264,7 @@ section.view.on{display:block;animation:rise .35s ease both}
   <div class="payg">
     <div>
       <div class="card" style="padding:18px 12px 6px;overflow-x:auto"><table class="sched"><thead><tr><th>Payment</th><th>When</th><th class="r" style="text-align:right">Amount</th><th>Status</th></tr></thead><tbody id="schedBody"></tbody></table></div>
+      <div class="card" style="padding:20px 22px;margin-top:18px" id="detailsBox1"></div>
       <div class="card agree">
         <h2 style="font-size:24px">The agreement, in short</h2>
         <ul>
@@ -317,13 +318,25 @@ section.view.on{display:block;animation:rise .35s ease both}
 .dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--ln);background:var(--card);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--mu)}
 .dot.done{background:var(--goldbg);border-color:var(--goldbg);color:#14110a}.dot.cur{border-color:var(--gold);color:var(--gold)}
 .steps h3{font-size:22px}.steps p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.steps .date{display:block;font-size:13px;font-weight:600;color:var(--gold);margin-bottom:2px}
+.steps .you{color:var(--ink)!important}
+.mo{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+@media(max-width:860px){.mo{grid-template-columns:1fr}}
+.call{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--ln);font-size:14px}.call:first-of-type{border-top:0}
 </style>
 <section class="view" id="v-status">
-  <p class="lbl">Project status</p>
-  <h1 class="h1" id="statusTitle">Where things stand</h1>
+  <p class="lbl">Your month</p>
+  <h1 class="h1" id="statusTitle">What to expect, and when</h1>
   <p class="lead" id="statusLead"></p>
-  <ol class="steps" id="steps"></ol>
-  <p class="muted" style="font-size:13px">Sandbox controls let you step through the project to see how each payment unlocks.</p>
+  <div class="mo">
+    <div>
+      <div class="card" style="padding:20px" id="detailsBox2"></div>
+      <div class="card" style="padding:20px;margin-top:12px"><label class="fl" style="margin-top:0"><span>Kickoff date</span><input type="date" id="startDate"></label><p class="muted" style="font-size:13px;margin:8px 0 0" id="startNote"></p></div>
+      <div class="card" style="padding:20px;margin-top:12px" id="callsBox"></div>
+    </div>
+    <ol class="steps" id="steps" style="margin-top:0"></ol>
+  </div>
+  <p class="muted" style="font-size:13px" id="statusFoot">Sandbox controls let you step through the project to see how each payment unlocks.</p>
 </section>
 
 <style>
@@ -404,15 +417,28 @@ const FAQ=[
  ["Could I charge for it one day?","If people love it, you could open it to non-clients for a small monthly fee. That's an option for later, not a promise, and it would be scoped separately."],
  ["What's not included?","Your own domain and hosting, which you pay directly if you want it under your name (usually small), AI running costs at cost, and an App Store app."],
  ["What if I want changes after launch?","Fixes for the first 30 days are included. After that, small changes are covered by the care plan, and bigger features are quoted first."],
- ["How do I pay?","By card or US bank transfer (ACH), through a secure invoice. Each payment is tied to a milestone you can see: kickoff, beta and launch."],
+ ["How do I pay?","By card or US bank transfer (ACH), through a secure Stripe payment page. Each payment is tied to a milestone you can see: kickoff, ready for your clients, and live with your clients."],
  ["What does the AI cost to run?","The AI provider charges per use. Those costs are passed through at cost, with no markup. You'll get a real estimate at kickoff."],
  ["Do I own it?","Your method, content, name and brand are yours. The app is built for you and runs under your name."],
  ["Can you help with more than the app?","Yes. Our calls cover your member journey, onboarding and how the app supports your offers, and I'll show you how I build with AI so you're never stuck."]];
 
+/* ===== SETUP: fill these in and push. Blank values keep that part in sandbox mode. ===== */
+const CONFIG={
+ clientName:"Clifford Starks",
+ clientEmail:"clifford@thefightersformula.com",
+ nitaiEmail:"",          /* your email: shown for questions and feedback */
+ calendly:"",            /* your Calendly link, e.g. https://calendly.com/you/30min */
+ stripe:{m1:"",m2:"",m3:"",care:""},  /* Stripe Payment Links: $1,000, $750, $750, $250/mo */
+ startDate:"",           /* kickoff date once agreed, YYYY-MM-DD */
+ progress:{paid:{m1:"",m2:"",m3:""},stage:0}  /* live mode: date each payment arrived; stage 0 building, 1 ready for clients, 2 live */
+};
+const LIVE_PAY=!!CONFIG.stripe.m1, LIVE_BOOK=!!CONFIG.calendly;
 const KEY="tr.proposal.sandbox.v1";
 const fresh=()=>({agreed:false,care:false,method:"card",paid:{},stage:0,bookings:[],reqs:[],seq:0});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){}
 if(!S||!S.paid)S=fresh();
+if(!S.client)S.client={name:CONFIG.clientName,email:CONFIG.clientEmail};
+if(LIVE_PAY){S.paid={};for(const[k,v]of Object.entries(CONFIG.progress.paid))if(v)S.paid[k]={date:new Date(v+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};S.stage=CONFIG.progress.stage||0}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
 
 /* time in Pacific */
@@ -442,23 +468,31 @@ function renderSched(){
 function luhn(n){let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
 function renderCheckout(){
  const c=$("checkout"),m=due(),nu=nextUnpaid();
- if(V.done){const r=V.done;c.innerHTML=`<p class="lbl">Payment complete</p><h2 style="font-size:28px">Thank you, Clifford.</h2>
+ if(V.done){const r=V.done;c.innerHTML=`<p class="lbl">Payment complete</p><h2 style="font-size:28px">Thank you${S.client.name?", "+e(S.client.name.split(" ")[0]):""}.</h2>
   <div class="rcpt"><b>Sandbox receipt · not a real charge</b><dl><dt>Receipt</dt><dd class="num">${e(r.no)}</dd><dt>For</dt><dd>${e(r.name)}</dd><dt>Amount</dt><dd class="num"><b>${usd(r.amt)} USD</b></dd><dt>Paid with</dt><dd>${e(r.method)}</dd><dt>Date</dt><dd>${e(r.date)}</dd></dl></div>
   <p class="sub" style="font-size:14px">${r.id==="m1"?"Next: book your kickoff call, or email me your notes. Your production version follows within 24 hours.":r.id==="m2"?"Next: getting it live with your clients.":"You're live. The 30 days of fixes start today."}</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">${r.id==="m1"?`<a class="btn gold" href="#book">Book the kickoff</a>`:""}<a class="btn line" href="#status">See project status</a></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${r.id==="m1"?`<a class="btn gold" href="#book">Book the kickoff</a>`:""}<a class="btn line" href="#status">See your month</a></div>
   <button class="btn" style="margin-top:6px;padding:0;min-height:36px;color:var(--mu)" data-act="doneOk">Back to payments</button>`;return}
- if(!nu){c.innerHTML=`<p class="lbl">All paid</p><h2 style="font-size:28px">The build is fully paid.</h2><p class="sub">Thank you. ${S.care?"Your care plan starts 30 days after launch.":"You can add the care plan any time from Pricing."}</p><a class="btn line" href="#status">See project status</a>`;return}
- if(!m){c.innerHTML=`<p class="lbl">Nothing due right now</p><h2 style="font-size:28px">Next: ${e(nu.name)}</h2><p class="sub">${usd(nu.amt)} is due when this milestone is reached (${e(nu.when.toLowerCase())}). You'll get an invoice by email.</p><a class="btn line" href="#status">See project status</a>`;return}
+ if(!nu){c.innerHTML=`<p class="lbl">All paid</p><h2 style="font-size:28px">The build is fully paid.</h2><p class="sub">Thank you. ${S.care?"Your care plan starts 30 days after launch.":"You can add the care plan any time from Pricing."}</p><a class="btn line" href="#status">See your month</a>`;return}
+ if(!m){c.innerHTML=`<p class="lbl">Nothing due right now</p><h2 style="font-size:28px">Next: ${e(nu.name)}</h2><p class="sub">${usd(nu.amt)} is due when this milestone is reached (${e(nu.when.toLowerCase())}). You'll get an invoice by email.</p><a class="btn line" href="#status">See your month</a>`;return}
+ if(LIVE_PAY&&CONFIG.stripe[m.id]){const okEmail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.client.email||"");
+  const href=CONFIG.stripe[m.id]+(CONFIG.stripe[m.id].includes("?")?"&":"?")+"prefilled_email="+encodeURIComponent(S.client.email||"")+"&client_reference_id=training-room-"+m.id;
+  c.innerHTML=`<p class="lbl">Due now</p><h2 style="font-size:28px">${e(m.name)}</h2>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span class="sub">Payment ${MS.indexOf(m)+1} of 3</span><b class="num" style="font:600 36px 'Inter Tight',Inter,sans-serif">${usd(m.amt)}</b></div>
+  <p class="sub" style="font-size:14px;margin:12px 0 0">Billed to <b style="color:var(--ink)">${e(S.client.name||"")}</b>${S.client.email?`, ${e(S.client.email)}`:""}</p>
+  <p class="sub" style="font-size:14px">You'll pay on Stripe's secure page, by card or US bank account. Stripe emails your receipt.</p>
+  ${S.agreed&&okEmail?`<a class="btn gold" style="width:100%;margin-top:6px" href="${e(href)}" target="_blank" rel="noopener">Pay ${usd(m.amt)} securely ↗</a>`:`<button class="btn gold" style="width:100%;margin-top:6px" disabled>Pay ${usd(m.amt)} securely</button><p class="muted" style="font-size:13px;margin:8px 0 0">${S.agreed?"Add your email under Your details to continue.":"Tick the agreement box to continue."}</p>`}
+  <p class="muted" style="font-size:13px;margin:12px 0 0">Once it comes through, I'll mark it paid here and on Your month.</p>`;return}
  const card=S.method==="card";
  c.innerHTML=`<p class="lbl">Due now</p><h2 style="font-size:28px">${e(m.name)}</h2>
   <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span class="sub">Payment ${MS.indexOf(m)+1} of 3</span><b class="num" style="font:600 36px \'Inter Tight\',Inter,sans-serif">${usd(m.amt)}</b></div>
   <div class="meth" role="tablist"><button class="${card?"on":""}" data-act="meth" data-m="card">Card</button><button class="${card?"":"on"}" data-act="meth" data-m="ach">US bank (ACH)</button></div>
   <form id="payForm" novalidate>
-  ${card?`<label class="fl"><span>Name on card</span><input id="cName" autocomplete="off" value="Clifford Starks"></label>
+  ${card?`<label class="fl"><span>Name on card</span><input id="cName" autocomplete="off" value="${e(S.client.name||"")}"></label>
    <label class="fl"><span>Card number</span><input id="cNum" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242"></label>
    <div class="row2"><label class="fl"><span>Expiry (MM/YY)</span><input id="cExp" inputmode="numeric" autocomplete="off" placeholder="12/28"></label><label class="fl"><span>CVC</span><input id="cCvc" inputmode="numeric" autocomplete="off" placeholder="123"></label></div>
    <div class="hint"><b>Sandbox test cards only.</b> Don't enter a real card. Use 4242 4242 4242 4242 to succeed, or 4000 0000 0000 0002 to see a decline. Any future expiry, any CVC.</div>`
-  :`<label class="fl"><span>Account holder</span><input id="aName" autocomplete="off" value="Clifford Starks"></label>
+  :`<label class="fl"><span>Account holder</span><input id="aName" autocomplete="off" value="${e(S.client.name||"")}"></label>
    <label class="fl"><span>Routing number</span><input id="aRout" inputmode="numeric" autocomplete="off" placeholder="110000000"></label>
    <label class="fl"><span>Account number</span><input id="aAcct" inputmode="numeric" autocomplete="off" placeholder="000123456789"></label>
    <div class="hint"><b>Sandbox test account only.</b> Don't enter a real account. Use routing 110000000 and account 000123456789.</div>`}
@@ -492,6 +526,8 @@ function renderTypes(){$("typeList").innerHTML=TYPES.map(t=>`<button class="type
 function taken(d){return S.bookings.some(b=>Math.abs(b.t-d.getTime())<60000)}
 function renderPicker(){
  const p=$("picker"),t=TYPES.find(x=>x.id===V.type);
+ if(LIVE_BOOK){const u=CONFIG.calendly+(CONFIG.calendly.includes("?")?"&":"?")+"name="+encodeURIComponent(S.client.name||"")+"&email="+encodeURIComponent(S.client.email||"");
+  p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="margin:8px 0 16px">${e(t.d)}</p><p class="sub" style="font-size:14px">Pick a time on my calendar. Your name and email are filled in, and you'll get a Google Meet invite by email.</p><a class="btn gold" style="width:100%" href="${e(u)}" target="_blank" rel="noopener">Book on my calendar ↗</a><p class="muted" style="font-size:13px;margin:10px 0 0">Mention which call it is (${e(t.name.toLowerCase())}) in the booking notes.</p>`;return}
  if(V.booked){const b=V.booked,d=new Date(b.t);p.innerHTML=`<p class="lbl">Booked</p><h2 style="font-size:28px">${e(b.name)}</h2>
   <p style="font-size:18px;margin:10px 0 0">${e(d.toLocaleDateString("en-US",{timeZone:PT,weekday:"long",month:"long",day:"numeric"}))} · ${e(fmtPT(d))} PT</p>
   ${localTZ!==PT?`<p class="muted" style="margin:4px 0 0">${e(d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}))} · ${e(fmtLocal(d))} your time</p>`:""}
@@ -500,31 +536,49 @@ function renderPicker(){
  const days=bizDays(10);if(!V.day)V.day=days[0].toDateString();
  const sel=days.find(d=>d.toDateString()===V.day)||days[0];
  const slots=SLOTS.map(([h,mi])=>ptToDate(sel.getFullYear(),sel.getMonth(),sel.getDate(),h,mi));
- p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="font-size:14px;margin:4px 0 14px">Times are Pacific (PT)${localTZ!==PT?", with yours underneath":""}. Sample availability.</p>
+ p.innerHTML=`<h2 style="font-size:26px">${e(t.name)} · ${t.min} min</h2><p class="sub" style="font-size:14px;margin:4px 0 14px">Times are Pacific (PT)${localTZ!==PT?", with yours underneath":""}. Sample availability: live booking through my calendar goes here once it's set up.</p>
   <div class="days" role="listbox" aria-label="Day">${days.map(d=>`<button class="day ${d.toDateString()===V.day?"on":""}" data-act="day" data-d="${e(d.toDateString())}"><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-US",{month:"short"})}</small></button>`).join("")}</div>
   <div class="slots">${slots.map(d=>`<button class="slot ${V.slot===d.getTime()?"on":""}" data-act="slot" data-t="${d.getTime()}" ${taken(d)?"disabled":""}>${e(fmtPT(d))}${localTZ!==PT?`<br><small style="font-weight:400;opacity:.75">${e(d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))}</small>`:""}</button>`).join("")}</div>
   <label class="fl"><span>Anything you'd like to cover? (optional)</span><textarea id="bkNote" rows="2">${e(V.note)}</textarea></label>
   <button class="btn gold" style="width:100%;margin-top:12px" data-act="confirm" ${V.slot?"":"disabled"}>${V.slot?`Confirm ${e(fmtPT(new Date(V.slot)))} PT`:"Pick a time"}</button>`;
 }
-function renderUpcoming(){const list=S.bookings.filter(b=>b.t>Date.now()-36e5).sort((a,b)=>a.t-b.t);
+function renderUpcoming(){if(LIVE_BOOK){$("upcoming").innerHTML=`<p class="muted" style="padding:12px 0">Your booked calls arrive as calendar invites by email.</p>`;return}const list=S.bookings.filter(b=>b.t>Date.now()-36e5).sort((a,b)=>a.t-b.t);
  $("upcoming").innerHTML=list.length?list.map(b=>{const d=new Date(b.t);return `<div class="up"><span class="when">${e(d.toLocaleDateString("en-US",{timeZone:PT,weekday:"short",month:"short",day:"numeric"}))}, ${e(fmtPT(d))} PT</span><span style="flex:1"><b>${e(b.name)}</b> <span class="muted">· ${b.min} min · Google Meet</span>${b.note?`<br><span class="sub" style="font-size:14px">${e(b.note)}</span>`:""}</span><button class="btn" style="color:var(--bad);min-height:38px" data-act="cancel" data-t="${b.t}">Cancel</button></div>`}).join(""):`<p class="muted" style="padding:12px 0">No calls booked yet.</p>`}
 
+/* ---------- your details ---------- */
+function renderDetails(){const h=`<h2 style="font-size:22px;margin-bottom:4px">Your details</h2><p class="muted" style="font-size:13px;margin:0">Used for invoices, receipts and calendar invites.</p>
+ <label class="fl"><span>Name</span><input class="cd" data-k="name" autocomplete="name" value="${e(S.client.name||"")}"></label>
+ <label class="fl"><span>Email</span><input class="cd" data-k="email" type="email" autocomplete="email" value="${e(S.client.email||"")}"></label>`;
+ $("detailsBox1").innerHTML=h;$("detailsBox2").innerHTML=h}
+/* ---------- the month ---------- */
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const wkday=d=>{const x=new Date(d);while(x.getDay()===0||x.getDay()===6)x.setDate(x.getDate()+1);return x};
+const fd=d=>d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+function startDay(){const v=CONFIG.startDate||S.start;if(v)return new Date(v+"T12:00");return bizDays(1)[0]}
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 /* ---------- status ---------- */
 function renderStatus(){
- const stages=[{n:"Kickoff",d:"A call, or your notes by email: tell me what you want.",ms:"m1"},{n:"Your production version",d:"Within 24 hours of kickoff, built around your input, in Chrome. Revisions by email or the feedback box."},{n:"Ready for your clients",d:"Revised with your feedback, ready to share.",ms:"m2"},{n:"Live with your clients",d:"In real use. 30 days of fixes start.",ms:"m3"}];
+ const st=startDay(),d0=wkday(st);
+ const stages=[{n:"Kickoff",at:d0,d:"Agreement signed. A 60-minute call, or your notes by email.",you:"Tell me what you need, and pay $1,000.",ms:"m1"},{n:"Your production version",at:addD(d0,1),d:"Within 24 hours of kickoff, built around your input.",you:"Try it in Chrome. Send feedback any time, by email or the feedback box."},{n:"Ready for your clients",at:wkday(addD(d0,14)),d:"Revised with your feedback, ready to share.",you:"Pay $750, and share it with your first clients.",ms:"m2"},{n:"Live with your clients",at:wkday(addD(d0,30)),d:"In real use with your members.",you:"Pay $750. The 30 days of fixes start.",ms:"m3"},{n:"30 days of fixes",at:wkday(addD(d0,30)),end:addD(d0,60),d:"Anything that breaks or doesn't work as agreed is fixed, at no cost.",you:""},{n:"Your choice",at:wkday(addD(d0,60)),d:"The care plan at $250 a month, or I hand it over and show you how to run it.",you:"Tell me which you'd like."}];
+ const si=$("startDate");if(si&&document.activeElement!==si){si.value=ymd(st);si.disabled=!!CONFIG.startDate}
+ const hol=d0<=new Date(d0.getFullYear(),11,31)&&addD(d0,30)>=new Date(d0.getFullYear(),11,24);
+ $("startNote").textContent=(CONFIG.startDate?"Set when we agreed the kickoff.":"Change it to see the dates move. We'll fix the real date together.")+(hol?" Dec 24 to Jan 1 falls in this month: we'll plan around the holidays.":"");
+ const calls=[["Kickoff call",d0],["Check-in 1",wkday(addD(d0,7))],["Check-in 2",wkday(addD(d0,14))],["Check-in 3",wkday(addD(d0,21))],["Launch review",wkday(addD(d0,28))]];
+ $("callsBox").innerHTML=`<h2 style="font-size:22px;margin-bottom:6px">Calls this month</h2>${calls.map(([n,d])=>`<div class="call"><span>${e(n)}</span><span class="num sub">${e(fd(d))}</span></div>`).join("")}<p class="muted" style="font-size:13px;margin:8px 0 0">Suggested dates. Book the exact times on the Book a call tab.</p><a class="btn line" href="#book" style="margin-top:12px;width:100%">Book a call</a>`;
  const cur=!S.paid.m1?-1:S.stage===0?1:S.stage===1?2:S.paid.m3?4:3;
  const btn=(s,t)=>`<button class="btn line" style="min-height:38px;font-size:13px" data-act="stage" data-s="${s}">${t}</button>`,payb=`<a class="btn gold" style="min-height:38px;font-size:13px" href="#pay">Pay now</a>`;
- const ctl=i=>i!==cur?"":cur===1?btn(1,"Sandbox: mark ready for clients"):cur===2?(S.paid.m2?btn(2,"Sandbox: go live"):payb):cur===3?payb:"";
- $("statusLead").textContent=cur<0?"The project starts once the agreement is signed and the kickoff payment is in.":cur>=4?"The app is live with your clients. Fixes are included for the first 30 days.":`Now: ${stages[cur].n}.`;
- $("steps").innerHTML=stages.map((s,i)=>{const done=i<cur||cur>=4||(i===2&&cur===2&&S.paid.m2),isCur=i===cur&&cur<4&&!done;const m=s.ms&&MS.find(x=>x.id===s.ms);const pd=m&&S.paid[m.id];
-  return `<li><span class="dot ${done?"done":isCur?"cur":""}">${done?"✓":i+1}</span><div><h3>${e(s.n)}</h3><p>${e(s.d)}</p>${m?`<p style="font-size:14px;margin-top:6px">${pd?`<span class="pill p-paid">${usd(m.amt)} paid ${e(pd.date)}</span>`:`<span class="pill ${m.stage<=S.stage?"p-due":"p-wait"}">${usd(m.amt)} ${m.stage<=S.stage?"due now":"at this milestone"}</span>`}</p>`:""}</div>
+ const ctl=i=>i!==cur?"":cur===1?(LIVE_PAY?"":btn(1,"Sandbox: mark ready for clients")):cur===2?(S.paid.m2?(LIVE_PAY?"":btn(2,"Sandbox: go live")):payb):cur===3?payb:"";
+ if(LIVE_PAY)$("statusFoot").textContent="I update this page as each step is done.";
+ $("statusLead").textContent=(cur<0?"Here's the whole month at a glance. It starts once the agreement is signed and the kickoff payment is in.":cur>=4?"The app is live with your clients. Fixes are included for the first 30 days.":`Now: ${stages[cur].n}.`)+" Live with your clients by "+fd(wkday(addD(d0,30)))+".";
+ $("steps").innerHTML=stages.map((s,i)=>{const done=i<4?(i<cur||cur>=4||(i===2&&cur===2&&S.paid.m2)):false,isCur=(i<4&&i===cur&&cur<4&&!done)||(i===4&&cur>=4);const m=s.ms&&MS.find(x=>x.id===s.ms);const pd=m&&S.paid[m.id];
+  return `<li><span class="dot ${done?"done":isCur?"cur":""}">${done?"✓":i+1}</span><div><span class="date">${e(fd(s.at))}${s.end?" to "+e(fd(s.end)):""}</span><h3>${e(s.n)}</h3><p>${e(s.d)}</p>${s.you?`<p class="you"><b>You:</b> ${e(s.you)}</p>`:""}${m?`<p style="font-size:14px;margin-top:6px">${pd?`<span class="pill p-paid">${usd(m.amt)} paid ${e(pd.date)}</span>`:`<span class="pill ${m.stage<=S.stage?"p-due":"p-wait"}">${usd(m.amt)} ${m.stage<=S.stage?"due now":"at this milestone"}</span>`}</p>`:""}</div>
   <div>${ctl(i)}</div></li>`}).join("")+(cur<0?`<li style="grid-template-columns:1fr"><a class="btn gold" href="#pay" style="justify-self:start">Start with the kickoff payment</a></li>`:"");
 }
 
 /* ---------- support ---------- */
 function renderReqs(){$("reqList").innerHTML=S.reqs.slice().reverse().map(r=>`<div class="req"><span class="muted" style="font-size:12px">${e(r.date)} · sandbox</span><div>${e(r.text)}</div></div>`).join("")}
 
-function renderAll(){$("careToggle").checked=S.care;$("agreeBox").checked=S.agreed;renderSched();renderCheckout();renderTypes();renderPicker();renderUpcoming();renderStatus();renderReqs()}
+function renderAll(){renderDetails();$("careToggle").checked=S.care;$("agreeBox").checked=S.agreed;renderSched();renderCheckout();renderTypes();renderPicker();renderUpcoming();renderStatus();renderReqs()}
 
 /* ---------- routing ---------- */
 const VIEWS=["overview","included","pricing","pay","book","status","support","faq"];
@@ -549,10 +603,15 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");i
  if(a==="cancel"){S.bookings=S.bookings.filter(x=>x.t!==+b.dataset.t);save();renderUpcoming();renderPicker()}
  if(a==="stage"){S.stage=+b.dataset.s;save();renderAll()}
 });
+document.addEventListener("input",ev=>{const t=ev.target;if(t.classList?.contains("cd")){S.client[t.dataset.k]=t.value;save();document.querySelectorAll(`.cd[data-k="${t.dataset.k}"]`).forEach(x=>{if(x!==t)x.value=t.value});renderCheckout()}});
+document.addEventListener("change",ev=>{const t=ev.target;if(t.id==="startDate"&&t.value&&!CONFIG.startDate){S.start=t.value;save();renderStatus()}if(t.classList?.contains("cd"))renderPicker()});
+/* live-mode banner */
+if(LIVE_PAY&&LIVE_BOOK){$("sbx").style.display="none"}else if(LIVE_PAY||LIVE_BOOK){$("sbxText").textContent=(LIVE_PAY?"Payments are live through Stripe. ":"Payments here are tests: nothing is charged. ")+(LIVE_BOOK?"Booking is live.":"Bookings here are tests.");$("resetBtn").style.display="none"}
+if(CONFIG.nitaiEmail){const r=$("reqBtn");r.insertAdjacentHTML("afterend",`<p class="sub" style="font-size:14px;margin:10px 0 0">Or email me: <a href="mailto:${e(CONFIG.nitaiEmail)}" style="color:var(--gold)">${e(CONFIG.nitaiEmail)}</a></p>`)}
 $("careToggle").onchange=ev=>{S.care=ev.target.checked;save();renderSched()};
 $("agreeBox").onchange=ev=>{S.agreed=ev.target.checked;save();renderCheckout()};
 $("reqBtn").onclick=()=>{const t=$("reqText").value.trim();if(!t)return;S.reqs.push({text:t,date:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"})});$("reqText").value="";save();renderReqs()};
-$("resetBtn").onclick=()=>{S=fresh();save();V={err:"",busy:false,type:"kick",day:null,slot:null,note:"",done:null};renderAll()};
+$("resetBtn").onclick=()=>{S=fresh();S.client={name:CONFIG.clientName,email:CONFIG.clientEmail};save();V={err:"",busy:false,type:"kick",day:null,slot:null,note:"",done:null};renderAll()};
 
 renderAll();route();
 }
